@@ -171,8 +171,8 @@ with tab3:
 with tab4:
     feat = st.selectbox("Compare against Appliances usage", FEATURES, index=4)
     sample = df.sample(min(3000, len(df)), random_state=1)
-    #fig = px.scatter(sample, x=feat, y="Appliances", opacity=0.35, trendline="lowess",
-    #                 color_discrete_sequence=["#06b6d4"])
+    fig = px.scatter(sample, x=feat, y="Appliances", opacity=0.35, trendline="lowess",
+                     color_discrete_sequence=["#06b6d4"])
     fig.add_vline(x=float(inputs[feat].iloc[0]), line_dash="dot", line_color="#ef4444",
                   annotation_text="your input")
     fig.update_layout(height=420)
